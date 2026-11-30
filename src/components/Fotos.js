@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { loadImageCatalog } from '../services/imageCatalog';
 
 function Fotos() {
   const [fotos, setFotos] = useState([]);
@@ -6,21 +7,18 @@ function Fotos() {
   const [fotoAberta, setFotoAberta] = useState(false);
 
   useEffect(() => {
+    let ativo = true;
     const carregarFotos = async () => {
       try {
-        const resposta = await fetch(`${process.env.PUBLIC_URL}/fotos/config.json?_=${Date.now()}`);
-        if (resposta.ok) {
-          const lista = await resposta.json();
-          if (Array.isArray(lista)) {
-            setFotos(lista);
-          }
-        }
+        const catalogo = await loadImageCatalog();
+        if (ativo) setFotos(catalogo.collections.memorias.items);
       } catch (erro) {
-        // A galeria permanece vazia se ainda não houver fotos publicadas.
+        if (ativo) setFotos([]);
       }
     };
 
     carregarFotos();
+    return () => { ativo = false; };
   }, []);
 
   useEffect(() => {
@@ -44,8 +42,8 @@ function Fotos() {
         <button type="button" className="fotos-galeria-janela" onClick={() => setFotoAberta(true)} aria-label="Ampliar foto da galeria">
           <div className="fotos-galeria-trilho" key={indiceAtual}>
             <img
-              src={`${process.env.PUBLIC_URL}${fotos[indiceAtual]}`}
-              alt="Registro histórico da ARCAM"
+              src={fotos[indiceAtual].src}
+              alt={fotos[indiceAtual].alt}
               loading="lazy"
               decoding="async"
             />
@@ -53,14 +51,14 @@ function Fotos() {
         </button>
       ) : (
         <p className="fotos-galeria-vazia">
-          Adicione as fotos históricas em <code>public/fotos</code> para exibi-las aqui.
+          Adicione as fotos históricas à pasta <code>FotosSite/Memorias</code> no Google Drive para exibi-las aqui.
         </p>
       )}
 
       {fotoAberta && (
         <div className="foto-lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada" onClick={() => setFotoAberta(false)}>
           <button type="button" className="foto-lightbox-fechar" onClick={() => setFotoAberta(false)} aria-label="Fechar foto">×</button>
-          <img src={`${process.env.PUBLIC_URL}${fotos[indiceAtual]}`} alt="Registro histórico ampliado da ARCAM" onClick={(evento) => evento.stopPropagation()} />
+          <img src={fotos[indiceAtual].src} alt={fotos[indiceAtual].alt} onClick={(evento) => evento.stopPropagation()} />
         </div>
       )}
     </div>

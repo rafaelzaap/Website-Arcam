@@ -1,53 +1,29 @@
 import React, { useEffect, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Pagination, Navigation, EffectFade } from 'swiper/modules';
+import { loadImageCatalog } from '../services/imageCatalog';
 
 import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/navigation';
 import 'swiper/css/effect-fade';
 
-function Hero() {
+function Hero({ abrirModal }) {
   const [imagens, setImagens] = useState([]);
 
   useEffect(() => {
+    let ativo = true;
     const carregarImagens = async () => {
       try {
-        const resp = await fetch(process.env.PUBLIC_URL + '/carousel/config.json?_=' + Date.now());
-        if (resp.ok) {
-          const data = await resp.json();
-          if (Array.isArray(data) && data.length > 0) {
-            // Adiciona PUBLIC_URL aos caminhos
-            const imagensComUrl = data.map(img => process.env.PUBLIC_URL + '/' + img.replace(/^\//, ''));
-            setImagens(imagensComUrl);
-            return;
-          }
-        }
+        const catalogo = await loadImageCatalog();
+        if (ativo) setImagens(catalogo.collections.carousel.items.map((item) => item.src));
       } catch (e) {
-        // ignora erro e cai para o fallback
+        if (ativo) setImagens([]);
       }
-
-      // Fallback: tenta carregar nomes padrão
-      const padroes = ['foto1.jpg', 'foto2.jpg', 'foto3.jpg', 'foto4.jpg'];
-      const existentes = [];
-
-      await Promise.all(
-        padroes.map(async (nome) => {
-          try {
-            const r = await fetch(process.env.PUBLIC_URL + `/carousel/${nome}`);
-            if (r.ok) {
-              existentes.push(process.env.PUBLIC_URL + `/carousel/${nome}`);
-            }
-          } catch (e) {
-            // ignora
-          }
-        })
-      );
-
-      setImagens(existentes);
     };
 
     carregarImagens();
+    return () => { ativo = false; };
   }, []);
 
   const temCarrossel = imagens && imagens.length > 0;
@@ -100,16 +76,12 @@ function Hero() {
           <button
             type="button"
             className="button-primary"
-            disabled
-            aria-describedby="associacao-indisponivel"
+            onClick={abrirModal}
           >
             Quero fazer parte
           </button>
           <a href="#sobre" className="button-secondary">Conheça a ARCAM <span aria-hidden="true">↓</span></a>
         </div>
-        <p id="associacao-indisponivel" className="hero-associacao-aviso">
-          Associação temporariamente indisponível
-        </p>
       </div>
       <div className="hero-scroll-hint absolute bottom-6 left-1/2 -translate-x-1/2">Role para explorar <span>↓</span></div>
     </section>
