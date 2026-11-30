@@ -10,6 +10,9 @@ import Footer from './components/Footer';
 import ModalAssociacao from './components/ModalAssociacao';
 import ModalEvento from './components/ModalEvento';
 
+// Altere para true quando houver uma nova edição do evento.
+const exibirAnuncioEvento = false;
+
 const BLACK_FRIDAY_INICIO = new Date(2026, 10, 27, 0, 0, 0, 0);
 const BLACK_FRIDAY_FIM = new Date(2026, 10, 28, 0, 0, 0, 0);
 
@@ -62,18 +65,20 @@ function App() {
     <div className="min-h-screen bg-slate-50">
       <Header />
       <Hero />
-      <Evento />
+      {exibirAnuncioEvento && <Evento />}
       <Sobre />
       <Historia />
       <Atividades />
       <Contato abrirModal={abrirModal} />
       <Footer />
       <ModalAssociacao aberto={modalAberto} fechar={fecharModal} />
-      <ModalEvento
-        aberto={modalEventoAberto}
-        fechar={fecharModalEvento}
-        blackFridayAtiva={blackFridayAtiva}
-      />
+      {exibirAnuncioEvento && (
+        <ModalEvento
+          aberto={modalEventoAberto}
+          fechar={fecharModalEvento}
+          blackFridayAtiva={blackFridayAtiva}
+        />
+      )}
     </div>
   );
 }
