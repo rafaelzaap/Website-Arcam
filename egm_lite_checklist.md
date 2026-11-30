@@ -19,7 +19,7 @@
 - [x] Persistir somente snapshots remotos validados, limitados por schema, com `catalogVersion`, timestamp e TTL/stale-if-error máximo; catálogo remoto vazio é persistido como estado editorial válido.
 - [x] Adaptar [Hero.js](D:/Estudos/Workspace/SiteArcam/my-app/src/components/Hero.js:10) para consumir itens normalizados e aceitar URLs remotas sem prefixá-las.
 - [x] Adaptar [Fotos.js](D:/Estudos/Workspace/SiteArcam/my-app/src/components/Fotos.js:3) para consumir itens normalizados e aceitar URLs remotas.
-- [x] Preservar [generate-carousel-config.js](D:/Estudos/Workspace/SiteArcam/my-app/scripts/generate-carousel-config.js:1) e os manifestos locais como último fallback; não remover `public/carousel` nem `public/fotos`.
+- [x] Preservar [generate-carousel-config.js](D:/Estudos/Workspace/SiteArcam/my-app/scripts/generate-carousel-config.js:1) e os manifestos locais como fallback estrutural; remover as 78 imagens locais após validar o catálogo do Drive.
 - [x] Adicionar configuração pública não secreta em `.env.example`; nenhum OAuth, service account ou credencial de escrita foi incluído no bundle.
 - [x] Adicionar testes para schema/normalização, URL absoluta, sucesso com itens, sucesso vazio sem fallback, erro, snapshot dentro/fora do TTL, fallback local e host/protocolo inválido.
 - [x] Corrigir o teste legado que referenciava `../../App` e substituir a asserção obsoleta por um smoke test da página ARCAM.
@@ -47,14 +47,14 @@
 - `[⚠️ UNVERIFIED]` O limite aceitável entre uma alteração no Drive e sua exibição no site ainda não foi informado; adotar TTL de 5 minutos como hipótese explícita e documentar o impacto.
 - `[⚠️ UNVERIFIED]` Ainda falta publicar esta branch no domínio real para comprovar alteração editorial sem novo deploy do site; a publicação do Apps Script já está pronta e separada do deploy React.
 - Conteúdo público pode conter rostos, EXIF ou documentos visíveis; a revisão editorial/privacidade permanece responsabilidade do publicador.
-- Não alterar permissões do Drive, apagar assets locais, publicar deploy ou criar credenciais durante esta tarefa sem autorização específica.
+- As imagens locais foram removidas por autorização explícita; as pastas do Drive permanecem como origem editorial.
 
 ## Exclusões aceitas
 
 - Não criar painel administrativo no site.
 - Não permitir upload pelo visitante.
 - Não migrar as imagens para storage/CDN próprio.
-- Não remover os assets locais nem transformar o Drive em backup.
+- Não criar upload pelo visitante nem transformar o Drive em backup; o Drive é a origem editorial das imagens.
 
 ---
 

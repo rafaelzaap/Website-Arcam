@@ -13,7 +13,7 @@ Pastas configuradas:
 
 Configure `REACT_APP_IMAGE_CATALOG_URL` com a URL pública do Web App. Opcionalmente, `REACT_APP_IMAGE_CATALOG_ALLOWED_HOSTS` restringe os hosts HTTPS das imagens, separados por vírgula.
 
-O contrato usa `schemaVersion: 1` e duas coleções. Cada coleção tem `state: "success"` e `items`; uma lista vazia é uma publicação válida e não ativa fallback. Cada item contém `src`, `name`, `version`, `order` e `alt`. Respostas HTTP não-2xx, envelope `status: "error"` ou schema inválido são falhas e ativam o snapshot remoto validado dentro do TTL; depois, os manifestos locais em `public/carousel/config.json` e `public/fotos/config.json` são usados.
+O contrato usa `schemaVersion: 1` e duas coleções. Cada coleção tem `state: "success"` e `items`; uma lista vazia é uma publicação válida e não ativa fallback. Cada item contém `src`, `name`, `version`, `order` e `alt`. Respostas HTTP não-2xx, envelope `status: "error"` ou schema inválido são falhas e ativam o snapshot remoto validado dentro do TTL; os manifestos locais permanecem vazios neste projeto porque o Drive é a origem editorial.
 
 ### Publicação do intermediário
 

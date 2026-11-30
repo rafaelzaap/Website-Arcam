@@ -51,7 +51,7 @@ function Fotos() {
         </button>
       ) : (
         <p className="fotos-galeria-vazia">
-          Adicione as fotos históricas em <code>public/fotos</code> para exibi-las aqui.
+          Adicione as fotos históricas à pasta <code>FotosSite/Memorias</code> no Google Drive para exibi-las aqui.
         </p>
       )}
 
